@@ -17,6 +17,43 @@ Do not use any model or prediction in this repository for diagnosis, screening, 
 
 These are deliberately separate tasks. Seizure event detection is not the same as diagnosing epilepsy. FTD is included in the dementia simulator as a separate class, but no FTD raw EEG was analysed.
 
+## EEG processing and AI classification engine (`backend/eeg_engine`)
+
+A structured, reproducible engine for real EEG recordings, separate from the
+synthetic feature demos above. It provides:
+
+- **Ingestion** — EDF, BDF, BrainVision (`.vhdr`), EEGLAB (`.set`) and FIF via
+  MNE-Python, with strict validation (sampling frequency, channels, duration,
+  non-finite samples, flat/high-amplitude channels) and recording metadata.
+- **Preprocessing** — configurable band-pass, optional notch, justified
+  resampling, heuristic bad-channel detection, optional ICA, and segmentation
+  into overlapping windows. Parameters are recorded so training and inference
+  use the same pipeline.
+- **Features** — time-domain statistics, Hjorth activity/mobility/complexity,
+  delta/theta/alpha/beta/gamma absolute and relative power, spectral entropy,
+  spectral edge/peak frequency, inter-channel correlation, and `qc_`-prefixed
+  signal-quality fields kept separate from predictors.
+- **Models** — Logistic Regression, Random Forest, Extra Trees, RBF SVM and
+  Gradient Boosting; CNN, LSTM and a multichannel CNN-LSTM (Keras/TensorFlow
+  CPU). Participant-independent splits and grouped CV are enforced.
+- **Evaluation** — accuracy, balanced accuracy, precision, recall/sensitivity,
+  specificity, macro F1, confusion matrix, ROC-AUC, average precision, Brier
+  score and calibration error.
+- **Serving** — FastAPI endpoints `POST /api/eeg/upload`,
+  `POST /api/eeg/preprocess`, `POST /api/predict`,
+  `GET /api/predictions/{prediction_id}`, `GET /api/models`, with a versioned
+  JSON model registry and a documented API contract.
+
+```bash
+pip install -r requirements-eeg-engine.txt
+python backend/main.py            # http://127.0.0.1:8000 (interactive docs /docs)
+python scripts/train_eeg_engine.py --help
+```
+
+Seizure-event detection remains a separate task and is never labelled epilepsy
+diagnosis. See [`docs/EEG_ENGINE.md`](docs/EEG_ENGINE.md) and
+[`docs/API_CONTRACT.md`](docs/API_CONTRACT.md).
+
 ## Quick start — synthetic workflow (no 50 GB download)
 
 Python 3.11 or 3.12 is recommended for the bundled model artifacts.
@@ -117,11 +154,14 @@ Dataset references:
 ## Tests
 
 ```bash
-python -m compileall -q scripts app
+python -m compileall -q scripts app backend
 pytest -q
 ```
 
-Tests validate feature extraction, synthetic waveform generation and basic data integrity. They do not validate clinical correctness.
+Tests validate feature extraction, synthetic waveform generation, EEG loading
+and validation, preprocessing, metric math, leakage-safe splitting, deep model
+builders, a tiny deep training run, and the full FastAPI
+upload → preprocess → predict flow. They do not validate clinical correctness.
 
 ## Clinical and scientific validation required
 

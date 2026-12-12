@@ -1,0 +1,26 @@
+# Dependencies for the EEG processing and AI classification engine
+# (backend/eeg_engine + FastAPI service).
+#
+# Install on top of the base scientific stack:
+#   pip install -r requirements-eeg-engine.txt
+#
+# NOTE: tensorflow-cpu is used for the CNN / LSTM / CNN-LSTM research models.
+# PyTorch was avoided because its Linux PyPI wheel requires CUDA runtime
+# libraries even for CPU-only use. Swap in torch if a CUDA environment exists.
+
+-r requirements.txt
+
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+pydantic>=2.0
+httpx>=0.27
+
+# Deep learning (CPU). Version is intentionally unpinned beyond the major series
+# so the environment can resolve a compatible numpy/scipy pair.
+tensorflow-cpu>=2.16,<3
+
+# Optional but recommended: writing/reading the full range of EEG formats in
+# tests and tooling (EDF export, BrainVision export).
+edfio>=0.4
+pybv>=0.7

@@ -27,3 +27,25 @@ All three results are **synthetic holdout diagnostics only**. The same hand-auth
 | Macro ROC-AUC OVR | 98.66% |
 
 These are feature-row results on a table with unverified provenance, unknown feature meanings and no participant IDs. They cannot be called patient-level results or clinical accuracy. See `data/provided/SOURCE_AUDIT.md`.
+
+## EEG engine demonstration runs (synthetic-only)
+
+These runs exercise the new `backend/eeg_engine` pipeline end to end. They are
+**software-development diagnostics on synthetic data**, not real-patient or
+clinical performance. The deep CNN-LSTM run is deliberately small and is not
+claimed to outperform the classical models.
+
+| Run | Data | Participants (train/holdout) | Model | Holdout accuracy | Balanced accuracy | Macro F1 | ROC-AUC |
+|---|---|---|---:|---|---:|---:|---:|
+| Classical, Alzheimer's vs Healthy | Synthetic reference-informed features | 144 / 36 | Random Forest (selected by CV) | 94.44% | 93.75% | 94.29% | 100.00% |
+| Deep CNN-LSTM, Parkinson's vs Healthy | Synthetic raw windows (128 Hz, 64 ch, 4 s) | 18 / 6 | CNN-LSTM (18 epochs max, 6 run) | 75.00% | 68.75% | 69.75% | 53.13% |
+
+Notes:
+
+- Both runs use participant-independent splits; no window crosses partitions.
+- The classical result reuses the same simulator family as training, so it
+  measures separability of the hand-authored synthetic profiles only.
+- The deep CNN-LSTM demo used only 24 synthetic participants and 6 epochs; its
+  near-chance ROC-AUC is reported as-is to avoid overclaiming. A meaningful
+  comparison requires larger, real, independently collected cohorts.
+- Model artifacts and registry entries are under `outputs/eeg_engine/`.

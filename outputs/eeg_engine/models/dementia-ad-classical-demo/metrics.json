@@ -1,0 +1,55 @@
+{
+  "n_samples": 36,
+  "labels": [
+    "Alzheimer's",
+    "Healthy"
+  ],
+  "accuracy": 0.9444444444444444,
+  "balanced_accuracy": 0.9375,
+  "macro_precision": 0.9545454545454546,
+  "macro_recall_sensitivity": 0.9375,
+  "macro_specificity": 0.9375,
+  "macro_f1": 0.9428571428571428,
+  "weighted_f1": 0.9439153439153439,
+  "confusion_matrix": [
+    [
+      20,
+      0
+    ],
+    [
+      2,
+      14
+    ]
+  ],
+  "per_class": {
+    "Alzheimer's": {
+      "sensitivity_recall": 1.0,
+      "specificity": 0.875,
+      "precision": 0.9090909090909091,
+      "support": 20
+    },
+    "Healthy": {
+      "sensitivity_recall": 0.875,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "support": 16
+    }
+  },
+  "research_only": true,
+  "roc_auc": 1.0,
+  "average_precision": 1.0,
+  "brier_score": 0.040635954227818474,
+  "task": "dementia-3class",
+  "data_type": "synthetic_features",
+  "train_participants": 108,
+  "holdout_participants": 36,
+  "participant_counts": {
+    "Alzheimer's": 72,
+    "Healthy": 72
+  },
+  "selected_model": "random_forest",
+  "selection": "training-only stratified CV balanced accuracy",
+  "calibration": "sigmoid CV calibration on training participants only",
+  "split_unit": "participant",
+  "warning": "Research-only metrics; not clinical performance."
+}

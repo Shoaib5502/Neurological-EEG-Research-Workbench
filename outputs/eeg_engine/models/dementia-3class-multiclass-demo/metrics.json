@@ -1,0 +1,69 @@
+{
+  "n_samples": 54,
+  "labels": [
+    "Alzheimer's",
+    "FTD",
+    "Healthy"
+  ],
+  "accuracy": 0.6296296296296297,
+  "balanced_accuracy": 0.6070707070707071,
+  "macro_precision": 0.6107843137254901,
+  "macro_recall_sensitivity": 0.6070707070707071,
+  "macro_specificity": 0.8220413165266107,
+  "macro_f1": 0.6025493663424698,
+  "weighted_f1": 0.6374070799358156,
+  "confusion_matrix": [
+    [
+      5,
+      7,
+      0
+    ],
+    [
+      11,
+      10,
+      1
+    ],
+    [
+      1,
+      0,
+      19
+    ]
+  ],
+  "per_class": {
+    "Alzheimer's": {
+      "sensitivity_recall": 0.4166666666666667,
+      "specificity": 0.7142857142857143,
+      "precision": 0.29411764705882354,
+      "support": 12
+    },
+    "FTD": {
+      "sensitivity_recall": 0.45454545454545453,
+      "specificity": 0.78125,
+      "precision": 0.5882352941176471,
+      "support": 22
+    },
+    "Healthy": {
+      "sensitivity_recall": 0.95,
+      "specificity": 0.9705882352941176,
+      "precision": 0.95,
+      "support": 20
+    }
+  },
+  "research_only": true,
+  "roc_auc_ovr_macro": 0.8207161778852955,
+  "expected_calibration_error": 0.5940106509970768,
+  "task": "dementia-3class",
+  "data_type": "synthetic_features",
+  "train_participants": 162,
+  "holdout_participants": 54,
+  "participant_counts": {
+    "Alzheimer's": 72,
+    "FTD": 72,
+    "Healthy": 72
+  },
+  "selected_model": "gradient_boosting",
+  "selection": "training-only stratified CV balanced accuracy",
+  "calibration": "sigmoid CV calibration on training participants only",
+  "split_unit": "participant",
+  "warning": "Research-only metrics; not clinical performance."
+}
