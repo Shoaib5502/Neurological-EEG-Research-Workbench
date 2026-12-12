@@ -114,14 +114,20 @@ Dataset references:
 - Parkinson's ds004584: https://openneuro.org/datasets/ds004584
 - Alzheimer's / FTD ds004504: https://openneuro.org/datasets/ds004504
 
+## Backend security and Neuro Vault
+
+An independent FastAPI backend now provides Argon2id authentication, JWT access/refresh sessions, role-based patient access, encrypted patient demographics and report PDFs, Brain ID/QR retrieval, audit logs, and validated Flower/FedAvg components. It is a research prototype, not a clinical system. Setup, environment variables, endpoint schemas, role policies, cryptographic boundaries, and Member 1/3 integration notes are in [`docs/MEMBER2_BACKEND.md`](docs/MEMBER2_BACKEND.md).
+
+Install backend dependencies with `python -m pip install -r backend/requirements.txt`; configure local secrets before startup and run `uvicorn backend.main:app --host 0.0.0.0 --port 8000`. API docs are served at `/docs`. Do not commit credentials, private keys, or local database files.
+
 ## Tests
 
 ```bash
-python -m compileall -q scripts app
+python -m compileall -q scripts app backend
 pytest -q
 ```
 
-Tests validate feature extraction, synthetic waveform generation and basic data integrity. They do not validate clinical correctness.
+Backend security tests can be run separately with `PYTHONPATH=. pytest -q tests/test_backend_security.py tests/test_backend_api.py`. Existing tests validate feature extraction, synthetic waveform generation and basic data integrity; backend tests validate access controls, session revocation, encryption/signatures and aggregation. None validate clinical correctness.
 
 ## Clinical and scientific validation required
 
