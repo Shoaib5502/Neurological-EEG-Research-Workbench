@@ -18,6 +18,7 @@ def test_reader_for_unsupported_extension():
 
 
 def test_load_edf_and_fif(tmp_path):
+    pytest.importorskip("edfio")
     raw = make_raw()
     edf = write_edf(tmp_path / "rec.edf", raw)
     fif = write_fif(tmp_path / "rec.fif", raw)
@@ -29,6 +30,7 @@ def test_load_edf_and_fif(tmp_path):
 
 
 def test_load_brainvision(tmp_path):
+    pytest.importorskip("pybv")
     raw = make_raw()
     vhdr = write_brainvision(tmp_path / "rec", raw)
     loaded, _ = load_recording(vhdr, recording_id="rec-bv")

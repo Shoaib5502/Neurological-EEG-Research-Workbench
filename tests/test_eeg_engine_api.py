@@ -79,6 +79,7 @@ def test_health_and_models(client):
 
 
 def test_full_upload_preprocess_predict_flow(client, tmp_path):
+    pytest.importorskip("edfio")
     model_id = _register_tiny_model(str(tmp_path / "registry"))
     raw = make_raw(seconds=10, seed=3)
     edf = write_edf(tmp_path / "sample.edf", raw)
@@ -136,6 +137,7 @@ def test_full_upload_preprocess_predict_flow(client, tmp_path):
 
 
 def test_upload_rejects_flat_channel(client, tmp_path):
+    pytest.importorskip("edfio")
     raw = make_raw(seconds=6, flat_channels=(1,))
     edf = write_edf(tmp_path / "flat.edf", raw)
     with open(edf, "rb") as handle:
