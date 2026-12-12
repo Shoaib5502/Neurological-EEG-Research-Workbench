@@ -6,3 +6,10 @@ data/raw/**
 data/processed/**
 config/dataset_labels.yaml
 .streamlit/secrets.toml
+
+# Frontend dependencies and local configuration
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/*.tsbuildinfo
