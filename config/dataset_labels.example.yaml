@@ -1,0 +1,24 @@
+# Verified against the versioned OpenNeuro participants.tsv files.
+# ds004504 uses Group values A (Alzheimer's), C (control), F (frontotemporal dementia).
+# ds004584 uses GROUP values PD and Control.
+datasets:
+  ds004504:
+    participant_file: participants.tsv
+    participant_id_column: participant_id
+    label_column: Group
+    label_map:
+      A: Alzheimer's
+      C: Healthy
+      F: EXCLUDE
+  ds004584:
+    participant_file: participants.tsv
+    participant_id_column: participant_id
+    label_column: GROUP
+    label_map:
+      PD: Parkinson's
+      Control: Healthy
+# CHB-MIT is a separate pediatric seizure cohort. The manifest marks it
+# CHB_SEIZURE_COHORT_NOT_DIAGNOSIS. This is not an event-level label and
+# must not be used as an epilepsy-vs-healthy classifier.
+chbmit:
+  subject_prefix: chb

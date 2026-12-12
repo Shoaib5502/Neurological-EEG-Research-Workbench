@@ -1,0 +1,24 @@
+{
+  "task": "pd-vs-healthy",
+  "data_type": "synthetic",
+  "model": "random_forest",
+  "split_unit": "synthetic participant",
+  "feature_aggregation": "median across windows per participant before split",
+  "source_dataset_metadata_used_only_as_reference": true,
+  "class_distributions_fitted_from_real_eeg": false,
+  "intended_use": "software development, pipeline tests and synthetic-method experiments only",
+  "prohibited_use": "clinical diagnosis, screening, treatment, triage, emergency decisions, or claims of real-world accuracy",
+  "library_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "limitations": [
+    "simulator class profiles are manually specified assumptions",
+    "no real EEG recordings were used",
+    "synthetic holdout metrics do not establish external validity",
+    "real EEG domain shift and acquisition artifacts are not adequately represented"
+  ]
+}

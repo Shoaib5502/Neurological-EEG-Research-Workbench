@@ -1,0 +1,18 @@
+{
+  "task": "pd-vs-healthy",
+  "data_type": "synthetic",
+  "real_patient_data_used": false,
+  "synthetic_participants_by_class": {
+    "Healthy": 72,
+    "Parkinson's": 72
+  },
+  "train_participants": 108,
+  "holdout_participants": 36,
+  "selected_model": "random_forest",
+  "selection": "training-only stratified CV balanced accuracy",
+  "synthetic_holdout_accuracy": 0.9444444444444444,
+  "synthetic_holdout_balanced_accuracy": 0.9444444444444444,
+  "synthetic_holdout_macro_f1": 0.9444444444444444,
+  "synthetic_holdout_roc_auc_ovr": 0.9351851851851851,
+  "warning": "These metrics measure performance only on this simulator-generated dataset. They are not estimates of real-world or clinical performance."
+}

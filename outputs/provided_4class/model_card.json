@@ -1,0 +1,47 @@
+{
+  "model_type": "exploratory multiclass baseline",
+  "data_type": "user-provided feature table",
+  "source_provenance": "unverified",
+  "features": [
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+    "feature_6",
+    "feature_7",
+    "feature_8",
+    "feature_9",
+    "feature_10",
+    "feature_11",
+    "feature_12",
+    "feature_13",
+    "feature_14",
+    "feature_15",
+    "feature_16"
+  ],
+  "label_mapping": {
+    "Healthy": "Healthy",
+    "Alzheimers": "Alzheimer's",
+    "Parkinsons": "Parkinson's",
+    "Epilepsy": "Epilepsy"
+  },
+  "participant_id_available": false,
+  "deduplication": "exact duplicate feature vectors within same class removed before splitting",
+  "intended_use": "software integration and exploratory baseline only",
+  "prohibited_use": "clinical diagnosis, screening, treatment, triage, emergency decisions or claims of real-world accuracy",
+  "library_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "limitations": [
+    "feature definitions are absent",
+    "source dataset and collection protocol are unknown",
+    "no participant identifiers; participant-level leakage cannot be ruled out",
+    "no raw EEG is present",
+    "holdout metrics are not clinical performance"
+  ]
+}

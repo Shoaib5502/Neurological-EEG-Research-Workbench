@@ -1,0 +1,22 @@
+[
+  {
+    "model": "hist_gradient_boosting",
+    "training_cv_balanced_accuracy_mean": 0.8795029239766082,
+    "training_cv_balanced_accuracy_std": 0.038679513755709265
+  },
+  {
+    "model": "extra_trees",
+    "training_cv_balanced_accuracy_mean": 0.8752046783625731,
+    "training_cv_balanced_accuracy_std": 0.05212627807850702
+  },
+  {
+    "model": "random_forest",
+    "training_cv_balanced_accuracy_mean": 0.8632456140350875,
+    "training_cv_balanced_accuracy_std": 0.05043809644637285
+  },
+  {
+    "model": "logistic_regression",
+    "training_cv_balanced_accuracy_mean": 0.30730994152046787,
+    "training_cv_balanced_accuracy_std": 0.045414825907729765
+  }
+]

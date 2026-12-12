@@ -1,0 +1,46 @@
+{
+  "data_type": "synthetic",
+  "real_patient_data_used": false,
+  "seed": 20261213,
+  "sampling_rate_hz": 128,
+  "window_seconds": 4,
+  "subjects_per_class": 72,
+  "windows_per_subject": 3,
+  "warning": "All class effects are illustrative simulator assumptions. No source EEG distributions were fitted. Metrics are synthetic-only and do not estimate clinical performance.",
+  "tasks": {
+    "dementia-3class": {
+      "file": "dementia-3class_features.csv",
+      "windows": 648,
+      "participants": 216,
+      "classes": [
+        "Healthy",
+        "Alzheimer's",
+        "FTD"
+      ],
+      "channels": 19,
+      "source_reference_only": "ds004504 v1.0.9"
+    },
+    "pd-vs-healthy": {
+      "file": "pd-vs-healthy_features.csv",
+      "windows": 432,
+      "participants": 144,
+      "classes": [
+        "Healthy",
+        "Parkinson's"
+      ],
+      "channels": 64,
+      "source_reference_only": "ds004584 v1.0.0"
+    },
+    "chbmit-seizure": {
+      "file": "chbmit-seizure_features.csv",
+      "windows": 432,
+      "participants": 144,
+      "classes": [
+        "Non-ictal",
+        "Ictal"
+      ],
+      "channels": 23,
+      "source_reference_only": "CHB-MIT v1.0.0"
+    }
+  }
+}

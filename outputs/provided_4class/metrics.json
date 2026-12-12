@@ -1,0 +1,25 @@
+{
+  "task": "provided-four-class-feature-baseline",
+  "data_type": "user_provided_feature_csv",
+  "source_provenance": "unverified",
+  "rows_original": 500,
+  "exact_duplicate_rows_removed": 59,
+  "rows_after_deduplication": 441,
+  "unique_feature_rows_by_class": {
+    "Parkinson's": 125,
+    "Healthy": 125,
+    "Epilepsy": 125,
+    "Alzheimer's": 66
+  },
+  "participant_ids_available": false,
+  "split_unit": "deduplicated feature row; NOT participant-level",
+  "train_rows": 330,
+  "holdout_rows": 111,
+  "selected_model": "hist_gradient_boosting",
+  "synthetic_holdout_accuracy": null,
+  "holdout_accuracy": 0.9099099099099099,
+  "holdout_balanced_accuracy": 0.9068281546489564,
+  "holdout_macro_f1": 0.9042273787489612,
+  "holdout_roc_auc_ovr_macro": 0.986608387289696,
+  "warning": "Exploratory feature-row metrics only. Source, feature meanings, EEG provenance and participant identities are unknown. Not clinical evidence."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "model": "logistic_regression",
+    "training_cv_balanced_accuracy_mean": 1.0,
+    "training_cv_balanced_accuracy_std": 0.0
+  },
+  {
+    "model": "random_forest",
+    "training_cv_balanced_accuracy_mean": 1.0,
+    "training_cv_balanced_accuracy_std": 0.0
+  },
+  {
+    "model": "extra_trees",
+    "training_cv_balanced_accuracy_mean": 1.0,
+    "training_cv_balanced_accuracy_std": 0.0
+  },
+  {
+    "model": "hist_gradient_boosting",
+    "training_cv_balanced_accuracy_mean": 1.0,
+    "training_cv_balanced_accuracy_std": 0.0
+  }
+]

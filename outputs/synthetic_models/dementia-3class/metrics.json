@@ -1,0 +1,19 @@
+{
+  "task": "dementia-3class",
+  "data_type": "synthetic",
+  "real_patient_data_used": false,
+  "synthetic_participants_by_class": {
+    "Alzheimer's": 72,
+    "FTD": 72,
+    "Healthy": 72
+  },
+  "train_participants": 162,
+  "holdout_participants": 54,
+  "selected_model": "logistic_regression",
+  "selection": "training-only stratified CV balanced accuracy",
+  "synthetic_holdout_accuracy": 0.7592592592592593,
+  "synthetic_holdout_balanced_accuracy": 0.7592592592592592,
+  "synthetic_holdout_macro_f1": 0.7557619539043688,
+  "synthetic_holdout_roc_auc_ovr": 0.8770576131687243,
+  "warning": "These metrics measure performance only on this simulator-generated dataset. They are not estimates of real-world or clinical performance."
+}
