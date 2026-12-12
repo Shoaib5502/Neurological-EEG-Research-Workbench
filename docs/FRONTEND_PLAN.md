@@ -1,3 +1,5 @@
+> Update: The Figma Make source was subsequently provided through Google Drive and imported into `frontend/`. It is deliberately demo-only pending the contracts and verification described below. See `frontend/README.md`.
+
 # Frontend implementation plan and integration blockers
 
 ## Repository assessment
