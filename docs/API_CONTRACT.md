@@ -10,10 +10,12 @@ Interactive docs: `/docs` (OpenAPI at `/openapi.json`).
 Run the service:
 
 ```bash
-python backend/main.py            # 0.0.0.0:8000
+python -m backend.eeg_main       # 0.0.0.0:8000 (development EEG engine)
 # or
 uvicorn backend.app:app --host 0.0.0.0 --port 8000
 ```
+
+> This EEG engine API remains a separate Member 1 prototype. Its filesystem recording/prediction store is not yet linked to patient ownership, encrypted Neuro Vault storage, or the Member 2 auth/audit database. Do not use it to store identifiable patient data or expose it to untrusted networks until that integration is completed. For the security and Neuro Vault API, run `uvicorn backend.main:app --host 0.0.0.0 --port 8001`.
 
 Configuration environment variables:
 

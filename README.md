@@ -46,7 +46,7 @@ synthetic feature demos above. It provides:
 
 ```bash
 pip install -r requirements-eeg-engine.txt
-python backend/main.py            # http://127.0.0.1:8000 (interactive docs /docs)
+python -m backend.eeg_main      # http://127.0.0.1:8000 (interactive docs /docs)
 python scripts/train_eeg_engine.py --help
 ```
 
@@ -151,6 +151,12 @@ Dataset references:
 - Parkinson's ds004584: https://openneuro.org/datasets/ds004584
 - Alzheimer's / FTD ds004504: https://openneuro.org/datasets/ds004504
 
+## Backend security and Neuro Vault
+
+The Member 2 Security/Neuro Vault API provides Argon2id authentication, JWT access/refresh sessions, role-based patient access, encrypted patient demographics and report PDFs, Brain ID/QR retrieval, audit logs, and validated Flower/FedAvg components. The Member 1 EEG processing engine is a separate FastAPI service under `backend.app`; its filesystem recordings/predictions are not yet linked to Member 2 patient ownership, encryption, or audit storage. Do not use that standalone engine with identifiable patient data until this integration is completed. Both are research prototypes, not clinical systems. Setup, environment variables, endpoint schemas, role policies, cryptographic boundaries, and Member 1/3 integration notes are in [`docs/MEMBER2_BACKEND.md`](docs/MEMBER2_BACKEND.md).
+
+Install backend dependencies with `python -m pip install -r backend/requirements.txt`; configure local secrets before startup and run `uvicorn backend.main:app --host 0.0.0.0 --port 8000`. API docs are served at `/docs`. Do not commit credentials, private keys, or local database files.
+
 ## Tests
 
 ```bash
@@ -158,10 +164,7 @@ python -m compileall -q scripts app backend
 pytest -q
 ```
 
-Tests validate feature extraction, synthetic waveform generation, EEG loading
-and validation, preprocessing, metric math, leakage-safe splitting, deep model
-builders, a tiny deep training run, and the full FastAPI
-upload → preprocess → predict flow. They do not validate clinical correctness.
+Backend security tests can be run separately with `PYTHONPATH=. pytest -q tests/test_backend_security.py tests/test_backend_api.py`. The suite also validates EEG feature extraction, synthetic waveform generation, EEG loading and validation, preprocessing, metric math, leakage-safe splitting, deep model builders, and the EEG API upload → preprocess → predict flow. These tests do not validate clinical correctness.
 
 ## Clinical and scientific validation required
 

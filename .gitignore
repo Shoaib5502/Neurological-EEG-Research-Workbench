@@ -10,6 +10,16 @@ data/synthetic_raw/**
 config/dataset_labels.yaml
 .streamlit/secrets.toml
 
+# Local backend state and private key material
+.secrets/
+.env
+.env.*
+!.env.example
+neuro_vault.db
+neuro_vault.db-*
+*.sqlite
+*.sqlite3
+
 # Frontend dependencies and local configuration
 frontend/node_modules/
 frontend/dist/

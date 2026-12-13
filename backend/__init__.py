@@ -1,8 +1,8 @@
-"""Backend package for the Neurological EEG Research Workbench.
+"""Neurological EEG Research Workbench backend packages.
 
-The EEG processing and AI classification engine lives in
-:mod:`backend.eeg_engine`. See ``backend/eeg_engine/README.md`` and
-``docs/API_CONTRACT.md`` for integration details.
+EEG acquisition, processing and model-serving components live in :mod:`backend.eeg_engine`.
+Security, account, Neuro Vault and federated-learning services are registered by
+:mod:`backend.main` and documented in ``docs/MEMBER2_BACKEND.md``.
 """
 
 __all__ = ["eeg_engine"]
