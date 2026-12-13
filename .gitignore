@@ -16,3 +16,5 @@ neuro_vault.db
 neuro_vault.db-*
 *.sqlite
 *.sqlite3
+
+neuro_vault_backup.db
