@@ -1,4 +1,9 @@
-"""FastAPI application entry point. Run with `uvicorn backend.main:app`."""
+"""Member 2 security and Neuro Vault API entry point.
+
+Run with ``uvicorn backend.main:app --host 0.0.0.0 --port 8000``.
+The separate EEG-processing API remains available as ``backend.app:app`` and
+is launched by ``python -m backend.eeg_main``; see its API contract for scope.
+"""
 from contextlib import asynccontextmanager
 import os
 from fastapi import FastAPI, Request
@@ -25,8 +30,9 @@ async def lifespan(app: FastAPI):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Neurological EEG Research Workbench API", version="0.1.0",
-                  description="Research-only infrastructure. Not a medical device; no clinical use.", lifespan=lifespan)
+    app = FastAPI(title="Neurological EEG Research Workbench — Security API", version="0.1.0",
+                  description="Research-only security, patient and Neuro Vault API. Not a medical device.",
+                  lifespan=lifespan)
     app.include_router(auth_router)
     app.include_router(patient_router)
     app.include_router(vault_router)
@@ -50,3 +56,7 @@ def create_app() -> FastAPI:
     return app
 
 app = create_app()
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host=os.getenv("API_HOST", "0.0.0.0"), port=int(os.getenv("API_PORT", "8000")))

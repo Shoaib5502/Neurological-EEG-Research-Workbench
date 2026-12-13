@@ -1,0 +1,57 @@
+{
+  "n_samples": 12,
+  "labels": [
+    "Healthy",
+    "Parkinson's"
+  ],
+  "accuracy": 0.75,
+  "balanced_accuracy": 0.6875,
+  "macro_precision": 0.7222222222222222,
+  "macro_recall_sensitivity": 0.6875,
+  "macro_specificity": 0.6875,
+  "macro_f1": 0.6974789915966386,
+  "weighted_f1": 0.7394957983193278,
+  "confusion_matrix": [
+    [
+      7,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "per_class": {
+    "Healthy": {
+      "sensitivity_recall": 0.875,
+      "specificity": 0.5,
+      "precision": 0.7777777777777778,
+      "support": 8
+    },
+    "Parkinson's": {
+      "sensitivity_recall": 0.5,
+      "specificity": 0.875,
+      "precision": 0.6666666666666666,
+      "support": 4
+    }
+  },
+  "research_only": true,
+  "roc_auc": 0.53125,
+  "average_precision": 0.46590909090909094,
+  "brier_score": 0.2297805221815227,
+  "task": "pd-vs-healthy",
+  "model_type": "cnn_lstm",
+  "framework": "keras",
+  "train_participants": 14,
+  "validation_participants": 4,
+  "holdout_participants": 6,
+  "holdout_windows": 12,
+  "class_order": [
+    "Healthy",
+    "Parkinson's"
+  ],
+  "epochs_requested": 6,
+  "epochs_ran": 6,
+  "split_unit": "participant",
+  "warning": "Research-only metrics; not clinical performance."
+}

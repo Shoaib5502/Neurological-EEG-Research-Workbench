@@ -97,7 +97,7 @@ This prototype uses **plain weighted FedAvg**: the central server sees individua
 
 ## Member integration points
 
-- **Member 1:** send opaque, stable recording and prediction reference strings to report creation. Current report fields include `recording_reference`, optional `prediction_reference`, `model_version`, `model_output`, and numeric `class_scores`. The API deliberately does not assume a model architecture, label schema, diagnosis, feature format, or training implementation. Confirm the accepted reference format and approved output/score meanings before production integration.
+- **Member 1:** send opaque, stable recording and prediction reference strings to report creation. Current report fields include `recording_reference`, optional `prediction_reference`, `model_version`, `model_output`, and numeric `class_scores`. The API deliberately does not assume a model architecture, label schema, diagnosis, feature format, or training implementation. Confirm the accepted reference format and approved output/score meanings before production integration. The existing `backend.app` EEG engine remains a separate filesystem-backed prototype; it is not yet linked to this API's patient ownership, encryption, or audit database. Do not process identifiable patient data through that service until those controls are integrated.
 - **Member 3:** use the auth token pair and roles above; include access bearer token for protected calls. Use patient create/list/detail, Brain ID + QR, PDF report download, FL status/round summaries, and Admin audit endpoints directly. Do not put PII in QR values or browser URLs. Store access tokens using the frontend's approved secure session approach and never log tokens.
 
 ## Tests and limitations

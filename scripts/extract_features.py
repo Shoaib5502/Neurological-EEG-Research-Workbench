@@ -2,8 +2,9 @@
 
 This is a reproducible research preprocessing pipeline, not a clinical EEG QC system.
 """
-import argparse, warnings, json
+import argparse, warnings, json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import pandas as pd
 from scipy.signal import welch
@@ -18,39 +19,23 @@ def _integrate(y, x, axis=-1):
     return trapezoid(y, x, axis=axis)
 
 def read_raw(path):
-    ext=Path(path).suffix.lower()
-    readers={'.edf':mne.io.read_raw_edf,'.set':mne.io.read_raw_eeglab,'.vhdr':mne.io.read_raw_brainvision,
-             '.bdf':mne.io.read_raw_bdf,'.fif':mne.io.read_raw_fif}
-    if ext not in readers: raise ValueError(f'Unsupported EEG format: {ext}')
-    return readers[ext](path,preload=True,verbose='ERROR')
+    """Load an EEG file via the canonical ingestion loader (MNE-Python)."""
+    from backend.eeg_engine.ingestion.loader import read_raw_eeg
+
+    return read_raw_eeg(path, preload=True, verbose="ERROR")
+
 
 def feature_window(x, sf):
-    x=np.asarray(x,dtype=np.float64)
-    if x.ndim!=2 or x.shape[0]<1 or x.shape[1]<8: raise ValueError('Expected channels x samples EEG array')
-    feats={}
-    funcs=[('mean',np.mean),('std',np.std),('rms',lambda z:np.sqrt(np.mean(z*z))),
-      ('skew',lambda z:skew(z,axis=-1,bias=False)),('kurtosis',lambda z:kurtosis(z,axis=-1,bias=False)),
-      ('line_length',lambda z:np.mean(np.abs(np.diff(z,axis=-1)),axis=-1)),
-      ('hjorth_activity',lambda z:np.var(z,axis=-1)),
-      ('hjorth_mobility',lambda z:np.sqrt(np.var(np.diff(z,axis=-1),axis=-1)/(np.var(z,axis=-1)+1e-12)))]
-    for name,fn in funcs:
-        v=np.atleast_1d(fn(x)); v=np.nan_to_num(v, nan=0.0, posinf=0.0, neginf=0.0); feats[name+'_median']=float(np.nanmedian(v)); feats[name+'_iqr']=float(np.nanpercentile(v,75)-np.nanpercentile(v,25))
-    freqs,psd=welch(x,fs=sf,nperseg=min(x.shape[-1],max(8,int(sf*2))),axis=-1)
-    total=_integrate(psd,freqs,axis=-1)+1e-12
-    for name,(lo,hi) in BANDS.items():
-        mask=(freqs>=lo)&(freqs<hi)
-        bp=_integrate(psd[:,mask],freqs[mask],axis=-1) if mask.sum()>1 else np.zeros(x.shape[0])
-        feats[f'{name}_power_median']=float(np.nanmedian(bp)); feats[f'{name}_relative_power_median']=float(np.nanmedian(bp/total))
-    p=psd/(psd.sum(axis=-1,keepdims=True)+1e-12)
-    feats['spectral_entropy_median']=float(np.nanmedian(-np.sum(p*np.log(p+1e-12),axis=-1)))
-    # Transparent QC indicators. Thresholds are flags for review, not automatic clinical rejection.
-    ptp=np.ptp(x,axis=-1); rms=np.sqrt(np.mean(x*x,axis=-1))
-    feats['qc_flat_channel_fraction']=float(np.mean(np.std(x,axis=-1)<1e-3))
-    feats['qc_high_amplitude_channel_fraction']=float(np.mean(ptp>500.0)) # data are converted to microvolts
-    feats['qc_nonfinite_fraction']=float(np.mean(~np.isfinite(x)))
-    feats['qc_median_channel_rms_uv']=float(np.median(rms))
-    feats['qc_median_channel_ptp_uv']=float(np.median(ptp))
-    return feats
+    """Extract window features via the canonical feature extractor.
+
+    The returned mapping is a superset of the historical keys and includes
+    ``qc_``-prefixed quality-control fields. QC fields are kept separate from
+    disease predictors.
+    """
+    from backend.eeg_engine.features.extractor import extract_window_features
+
+    return extract_window_features(x, sf, include_qc=True)
+
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--manifest',required=True); p.add_argument('--output',default='data/processed/eeg_features.csv')

@@ -17,6 +17,43 @@ Do not use any model or prediction in this repository for diagnosis, screening, 
 
 These are deliberately separate tasks. Seizure event detection is not the same as diagnosing epilepsy. FTD is included in the dementia simulator as a separate class, but no FTD raw EEG was analysed.
 
+## EEG processing and AI classification engine (`backend/eeg_engine`)
+
+A structured, reproducible engine for real EEG recordings, separate from the
+synthetic feature demos above. It provides:
+
+- **Ingestion** — EDF, BDF, BrainVision (`.vhdr`), EEGLAB (`.set`) and FIF via
+  MNE-Python, with strict validation (sampling frequency, channels, duration,
+  non-finite samples, flat/high-amplitude channels) and recording metadata.
+- **Preprocessing** — configurable band-pass, optional notch, justified
+  resampling, heuristic bad-channel detection, optional ICA, and segmentation
+  into overlapping windows. Parameters are recorded so training and inference
+  use the same pipeline.
+- **Features** — time-domain statistics, Hjorth activity/mobility/complexity,
+  delta/theta/alpha/beta/gamma absolute and relative power, spectral entropy,
+  spectral edge/peak frequency, inter-channel correlation, and `qc_`-prefixed
+  signal-quality fields kept separate from predictors.
+- **Models** — Logistic Regression, Random Forest, Extra Trees, RBF SVM and
+  Gradient Boosting; CNN, LSTM and a multichannel CNN-LSTM (Keras/TensorFlow
+  CPU). Participant-independent splits and grouped CV are enforced.
+- **Evaluation** — accuracy, balanced accuracy, precision, recall/sensitivity,
+  specificity, macro F1, confusion matrix, ROC-AUC, average precision, Brier
+  score and calibration error.
+- **Serving** — FastAPI endpoints `POST /api/eeg/upload`,
+  `POST /api/eeg/preprocess`, `POST /api/predict`,
+  `GET /api/predictions/{prediction_id}`, `GET /api/models`, with a versioned
+  JSON model registry and a documented API contract.
+
+```bash
+pip install -r requirements-eeg-engine.txt
+python -m backend.eeg_main      # http://127.0.0.1:8000 (interactive docs /docs)
+python scripts/train_eeg_engine.py --help
+```
+
+Seizure-event detection remains a separate task and is never labelled epilepsy
+diagnosis. See [`docs/EEG_ENGINE.md`](docs/EEG_ENGINE.md) and
+[`docs/API_CONTRACT.md`](docs/API_CONTRACT.md).
+
 ## Quick start — synthetic workflow (no 50 GB download)
 
 Python 3.11 or 3.12 is recommended for the bundled model artifacts.
@@ -116,7 +153,7 @@ Dataset references:
 
 ## Backend security and Neuro Vault
 
-An independent FastAPI backend now provides Argon2id authentication, JWT access/refresh sessions, role-based patient access, encrypted patient demographics and report PDFs, Brain ID/QR retrieval, audit logs, and validated Flower/FedAvg components. It is a research prototype, not a clinical system. Setup, environment variables, endpoint schemas, role policies, cryptographic boundaries, and Member 1/3 integration notes are in [`docs/MEMBER2_BACKEND.md`](docs/MEMBER2_BACKEND.md).
+The Member 2 Security/Neuro Vault API provides Argon2id authentication, JWT access/refresh sessions, role-based patient access, encrypted patient demographics and report PDFs, Brain ID/QR retrieval, audit logs, and validated Flower/FedAvg components. The Member 1 EEG processing engine is a separate FastAPI service under `backend.app`; its filesystem recordings/predictions are not yet linked to Member 2 patient ownership, encryption, or audit storage. Do not use that standalone engine with identifiable patient data until this integration is completed. Both are research prototypes, not clinical systems. Setup, environment variables, endpoint schemas, role policies, cryptographic boundaries, and Member 1/3 integration notes are in [`docs/MEMBER2_BACKEND.md`](docs/MEMBER2_BACKEND.md).
 
 Install backend dependencies with `python -m pip install -r backend/requirements.txt`; configure local secrets before startup and run `uvicorn backend.main:app --host 0.0.0.0 --port 8000`. API docs are served at `/docs`. Do not commit credentials, private keys, or local database files.
 
@@ -127,7 +164,7 @@ python -m compileall -q scripts app backend
 pytest -q
 ```
 
-Backend security tests can be run separately with `PYTHONPATH=. pytest -q tests/test_backend_security.py tests/test_backend_api.py`. Existing tests validate feature extraction, synthetic waveform generation and basic data integrity; backend tests validate access controls, session revocation, encryption/signatures and aggregation. None validate clinical correctness.
+Backend security tests can be run separately with `PYTHONPATH=. pytest -q tests/test_backend_security.py tests/test_backend_api.py`. The suite also validates EEG feature extraction, synthetic waveform generation, EEG loading and validation, preprocessing, metric math, leakage-safe splitting, deep model builders, and the EEG API upload → preprocess → predict flow. These tests do not validate clinical correctness.
 
 ## Clinical and scientific validation required
 
