@@ -2,14 +2,14 @@ import { useState, type FormEvent } from "react";
 import { Activity, ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
-import { apiErrorMessage, DEMO_MODE } from "../services/api";
+import { DEMO_MODE } from "../services/api";
 
 export default function Login() {
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [email, setEmail] = useState("researcher@demo.lab");
-  const [password, setPassword] = useState("research-demo");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   if (isAuthenticated) return <Navigate to="/" replace />;
@@ -21,7 +21,7 @@ export default function Login() {
       await login(email, password);
       navigate((location.state as { from?: string })?.from || "/", { replace: true });
     } catch (err) {
-      setError(apiErrorMessage(err));
+      setError(err instanceof Error ? err.message : "Sign-in failed.");
     } finally {
       setBusy(false);
     }
@@ -50,8 +50,8 @@ export default function Login() {
           </p>
         </div>
         <div className="relative grid grid-cols-3 gap-4 border-t border-white/10 pt-6 text-xs text-white/45">
-          <span>Demo access only</span>
-          <span>No live audit service</span>
+          <span>Live authentication</span>
+          <span>Illustrative data</span>
           <span>Research use only</span>
         </div>
       </section>
@@ -70,10 +70,12 @@ export default function Login() {
           </p>
           {DEMO_MODE && (
             <div className="mt-6 rounded-2xl border border-[#ecdcae] bg-[#fff8df] p-4 text-xs text-[#71551b]">
-              <b>Demo environment</b>
+              <b>Live sign-in · illustrative data</b>
               <p className="mt-1 opacity-75">
-                No real authentication or backend is connected. Do not enter real credentials or patient data. The prefilled credentials open a simulated session. Use an email containing
-                “admin” to view security navigation.
+                Sign-in is validated against the security backend, so use a real
+                backend account. Passwords must be at least 12 characters.
+                Dashboard lists still show illustrative demo data; open the
+                backend workspace for live records. Do not enter real patient data.
               </p>
             </div>
           )}
@@ -92,7 +94,7 @@ export default function Login() {
               Password
               <input
                 required
-                minLength={6}
+                minLength={12}
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -123,7 +125,7 @@ export default function Login() {
           <p className="mt-5 text-center text-xs text-black/60">Need real backend test data? <Link to="/live" className="font-semibold text-teal">Open backend workspace</Link></p>
           <div className="mt-8 flex items-center gap-3 text-[11px] leading-relaxed text-black/40">
             <ShieldCheck size={22} />
-            <span>Demo access is simulated and is not authenticated or audited.</span>
+            <span>Sign-in is validated by the security backend. Dashboard data is illustrative.</span>
             <LockKeyhole size={18} />
           </div>
         </div>

@@ -36,7 +36,7 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
         </div>
         {DEMO_MODE && (
           <span className="rounded-full bg-[#fff0d0] px-2.5 py-1 font-mono text-[8px] uppercase tracking-wider text-[#7a5417]">
-            DEMO ONLY · NOT FOR PATIENT DATA
+            ILLUSTRATIVE DATA · NOT FOR PATIENT DATA
           </span>
         )}
       </div>
