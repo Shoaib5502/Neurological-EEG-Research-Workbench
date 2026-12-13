@@ -1,0 +1,50 @@
+{
+  "model_id": "dementia-ad-classical-demo",
+  "version": "1.0.0",
+  "task": "dementia-3class",
+  "model_type": "classical",
+  "selected_model": "random_forest",
+  "classes": [
+    "Alzheimer's",
+    "Healthy"
+  ],
+  "features": [
+    "mean_median",
+    "mean_iqr",
+    "std_median",
+    "std_iqr",
+    "rms_median",
+    "rms_iqr",
+    "skew_median",
+    "skew_iqr",
+    "kurtosis_median",
+    "kurtosis_iqr",
+    "line_length_median",
+    "line_length_iqr",
+    "hjorth_activity_median",
+    "hjorth_activity_iqr",
+    "hjorth_mobility_median",
+    "hjorth_mobility_iqr",
+    "delta_power_median",
+    "delta_relative_power_median",
+    "theta_power_median",
+    "theta_relative_power_median",
+    "alpha_power_median",
+    "alpha_relative_power_median",
+    "beta_power_median",
+    "beta_relative_power_median",
+    "gamma_power_median",
+    "gamma_relative_power_median",
+    "spectral_entropy_median",
+    "mean_abs_channel_correlation"
+  ],
+  "intended_use": "reproducible EEG research only",
+  "prohibited_use": "clinical diagnosis, screening, treatment, triage or emergency decisions",
+  "limitations": [
+    "Research prototype only; not a clinically validated medical device.",
+    "Not intended for diagnosis, screening, triage, treatment or patient-care decisions.",
+    "Model performance has not been established on independently collected real-patient cohorts.",
+    "Predicted research class is an associational model output, not a clinical finding."
+  ],
+  "preprocess_note": "Features must be produced by the documented preprocessing pipeline."
+}

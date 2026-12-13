@@ -31,10 +31,55 @@ All saved metrics are explicitly marked synthetic-only or unverified feature-row
 - No clinical diagnosis model, clinical validation, external validation or medical-device certification exists.
 - The dashboard is a research/software demonstration only.
 
+## EEG engine module (`backend/eeg_engine`, Member 1)
+
+Completed:
+
+- MNE ingestion for EDF, BDF, BrainVision (`.vhdr`), EEGLAB (`.set`) and FIF,
+  with strict validation (sampling frequency, expected montage, duration,
+  non-finite samples, flat/high-amplitude channels) and recording metadata
+  extraction (including file SHA-256 and conservative subject-id inference).
+- Reproducible preprocessing pipeline: constant detrend, FIR band-pass with
+  Nyquist clamping, optional notch, optional resampling, heuristic bad-channel
+  detection, optional ICA, and overlapping segmentation. All parameters are
+  recorded in the report.
+- Feature extraction: time-domain statistics, Hjorth activity/mobility/
+  complexity, delta/theta/alpha/beta/gamma absolute and relative power,
+  spectral entropy, spectral edge/peak frequency, inter-channel correlation and
+  `qc_`-prefixed quality fields kept separate from predictors.
+- Classical candidates (Logistic Regression, Random Forest, Extra Trees, RBF
+  SVM, Gradient Boosting, HistGradientBoosting) with training-only selection and
+  calibration.
+- Deep models: CNN, LSTM and a multichannel CNN-LSTM (Keras 3 / TensorFlow CPU).
+- Evaluation: participant-independent splits, grouped CV, accuracy, balanced
+  accuracy, precision, recall/sensitivity, specificity, macro F1, confusion
+  matrix, ROC-AUC, average precision, Brier score and calibration error.
+- Versioned JSON model registry and unified predictor for classical and deep
+  models.
+- FastAPI endpoints: `POST /api/eeg/upload`, `POST /api/eeg/preprocess`,
+  `POST /api/predict`, `GET /api/predictions/{prediction_id}`, `GET /api/models`
+  (plus recording status and prediction listing), with a documented contract in
+  `docs/API_CONTRACT.md`.
+- Training/evaluation scripts: `scripts/train_eeg_engine.py`,
+  `scripts/evaluate_eeg_engine.py`, `scripts/generate_synthetic_raw_windows.py`.
+- The legacy `scripts/extract_features.py` now delegates to the canonical
+  feature extractor instead of maintaining a second implementation.
+- Unit/integration tests for ingestion, validation, preprocessing, features,
+  metrics, splitting, model builders, a tiny deep training run and the full API
+  flow.
+
+Not completed / not claimed:
+
+- No real EEG from CHB-MIT, ds004584 or ds004504 has been processed by the new
+  engine in this build; bundled engine demos are synthetic-only.
+- No clinical validation, external validation, regulatory review or
+  certification.
+
 ## Verification
 
-- `python -m compileall -q scripts app`: passed.
-- `pytest -q`: 4 passed (2 expected SciPy warnings from skew/kurtosis on a flat-channel test signal).
+- `python -m compileall -q scripts app backend`: passed.
+- `pytest -q`: 43 passed (expected SciPy/NumPy warnings from skew/kurtosis and
+  correlation on flat-channel test signals).
 - Three synthetic model training runs: completed using 504 synthetic participant identities total across the independent task datasets.
 - Four-class feature-row baseline training: completed.
 - Streamlit runtime launch was not exercised in this environment because Streamlit is not installed in the build container; it is included in `requirements-synthetic.txt`.

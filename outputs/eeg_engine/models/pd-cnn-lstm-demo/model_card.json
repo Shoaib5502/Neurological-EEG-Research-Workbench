@@ -1,0 +1,24 @@
+{
+  "model_id": "pd-cnn-lstm-demo",
+  "version": "1.0.0",
+  "task": "pd-vs-healthy",
+  "model_type": "cnn_lstm",
+  "framework": "keras",
+  "classes": [
+    "Healthy",
+    "Parkinson's"
+  ],
+  "input_shape": [
+    512,
+    64
+  ],
+  "intended_use": "reproducible EEG research only",
+  "prohibited_use": "clinical diagnosis, screening, treatment, triage or emergency decisions",
+  "limitations": [
+    "Research prototype only; not a clinically validated medical device.",
+    "Not intended for diagnosis, screening, triage, treatment or patient-care decisions.",
+    "Model performance has not been established on independently collected real-patient cohorts.",
+    "Predicted research class is an associational model output, not a clinical finding."
+  ],
+  "preprocess_note": "Raw windows must come from the documented preprocessing pipeline."
+}
