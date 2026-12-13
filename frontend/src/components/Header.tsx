@@ -1,6 +1,7 @@
 import { Bell, LogOut, Menu, Search } from "lucide-react";
 import { useLocation, useNavigate } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
+import { securityBackend } from "../services/securityBackend";
 import { DEMO_MODE } from "../services/api";
 
 const titles: Record<string, string> = {
@@ -53,6 +54,7 @@ export default function Header({ onMenu }: { onMenu: () => void }) {
         <button
           title="Log out"
           onClick={() => {
+            void securityBackend.logout();
             logout();
             navigate("/login");
           }}

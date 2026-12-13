@@ -25,6 +25,7 @@ const items = [
   { to: "/federated", label: "Federated lab", icon: FlaskConical },
   { to: "/security", label: "Security", icon: ShieldCheck, roles: ["admin"] },
   { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/backend", label: "Backend workspace", icon: LockKeyhole },
 ];
 
 export default function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {

@@ -9,7 +9,10 @@ export default defineConfig(({ mode }) => {
     server: {
       host: '0.0.0.0',
       allowedHosts: ['.e2b.app'],
-      ...(env.API_PROXY_TARGET ? { proxy: { '/api': { target: env.API_PROXY_TARGET, changeOrigin: true } } } : {}),
+      proxy: {
+        ...(env.API_PROXY_TARGET ? { '/api': { target: env.API_PROXY_TARGET, changeOrigin: true } } : {}),
+        ...(env.SECURITY_API_PROXY_TARGET ? { '/security-api': { target: env.SECURITY_API_PROXY_TARGET, changeOrigin: true, rewrite: (path: string) => path.replace(/^\/security-api(?=\/|$)/, '/api') } } : {}),
+      },
     },
   }
 })

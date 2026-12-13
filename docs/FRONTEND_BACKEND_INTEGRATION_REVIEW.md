@@ -1,3 +1,5 @@
+> Update: Both backend PRs have now merged. The frontend has an experimental separate security backend workspace; end-to-end validation and unified authorization remain outstanding. See `frontend/README.md`.
+
 # Frontend/backend integration review
 
 This branch restores the Figma frontend as a **demo-only** application. It does not claim a live or verified integration. Reviewed proposed backend code at Member 2 PR #2 commit `f32d5d0a3a67f8d5b2329468a56cc46e2d507c8f` and Member 1 PR #3 commit `a72587b62dbc3a13e6617201c0093cc191f76204`; PR #3 has since merged; PR #2 remains open as of the latest review. Their contents can change. The branch base predates the EEG backend merge.

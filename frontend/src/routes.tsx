@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AppLayout from "./layouts/AppLayout";
+import BackendWorkspace from "./pages/BackendWorkspace";
 import Dashboard from "./pages/Dashboard";
 import EEGAnalysis from "./pages/EEGAnalysis";
 import EEGUpload from "./pages/EEGUpload";
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
           { path: "vault", Component: NeuroVault },
           { path: "federated", Component: FederatedLearning },
           { path: "settings", Component: Settings },
+          { path: "backend", Component: BackendWorkspace },
         ],
       },
     ],
