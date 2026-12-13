@@ -18,8 +18,16 @@ Use the prefilled demo credentials to enter. An email containing `admin` reveals
 
 ## Integration status
 
-The Figma export contains draft API service methods and response types. They are unverified assumptions, not an agreed contract. Live mode is deliberately disabled in `src/services/api.ts` because several screens contain fixed sample data, no backend is present in this repository, and authorization, file upload, secure sessions, PDF retrieval, QR payloads and auditability have not been verified. Do not enable live mode for patient information. Backend authorization and record access controls are mandatory; route guards alone do not provide security. The sample QR uses a demo identifier; backend identifiers must be verified to be opaque and non-identifying.
+The Figma export contains draft API service methods and response types. They are unverified assumptions, not an agreed contract. Live patient-data mode is deliberately disabled in `src/services/api.ts` because several screens contain fixed sample data, no backend is present in this repository, and authorization, file upload, secure sessions, PDF retrieval, QR payloads and auditability have not been verified. Do not enable live mode for patient information. Backend authorization and record access controls are mandatory; route guards alone do not provide security. The sample QR uses a demo identifier; backend identifiers must be verified to be opaque and non-identifying.
 
 Before integration, obtain and validate Member 1 and 2's API schemas, authentication/session/CSRF policies, patient permissions, file limits, report-download and security requirements. Replace all static and demo values with backend data or explicit unavailable states, add proper error handling and route/end-to-end tests, and perform a security and accessibility review. See `../docs/FRONTEND_PLAN.md` and the root README for research limitations. **No model in this repository is clinically validated.**
 
 Backend integration blockers and contract review: see `../docs/FRONTEND_BACKEND_INTEGRATION_REVIEW.md`.
+
+## Optional synthetic EEG engine integration
+
+The merged EEG engine may be exercised **only with synthetic EEG** in a trusted local development environment. Its current API does not enforce authentication or record-level access; it stores uploaded files. Never expose it publicly or send patient recordings, identifying metadata or credentials. This feature is disabled by default.
+
+Run the EEG engine separately using the setup instructions in `docs/API_CONTRACT.md` from the merged backend, then copy `.env.example` to `.env.local` and configure `API_PROXY_TARGET` to the trusted local engine and `VITE_ENABLE_SYNTHETIC_EEG_ENGINE=true`. Restart Vite, sign into the simulated UI, and open Upload EEG. The opt-in workflow calls `/api/models`, `/api/eeg/upload`, `/api/eeg/preprocess` and `/api/predict` using same-origin requests through the Vite proxy. It does not authenticate, does not link to patient records, and uses `save: false` for predictions; the backend still stores recordings. EDF, BDF and FIF are accepted by this interface; the provisional 50 MiB client limit is not a claim about backend limits. The rest of the app remains simulated.
+
+The security backend is not merged at review time. Safe patient-data integration requires backend authentication and record authorization across both services, a unified API contract, and real end-to-end security testing.

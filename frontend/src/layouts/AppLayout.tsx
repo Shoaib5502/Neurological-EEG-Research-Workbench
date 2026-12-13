@@ -11,7 +11,7 @@ export default function AppLayout() {
       <div className="lg:pl-[278px]">
         <Header onMenu={() => setOpen(true)} />
         <main className="mx-auto max-w-[1500px] p-5 sm:p-8">
-          <div role="status" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Simulation only.</strong> No backend is connected. Do not use real patient data. Research/software development only — not a medical device; never use for diagnosis, screening, treatment, triage or patient care.</div>
+          <div role="status" className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900"><strong>Simulation only.</strong> Other pages use simulated data; an optional synthetic-only EEG engine may be enabled. Do not use real patient data. Research/software development only — not a medical device; never use for diagnosis, screening, treatment, triage or patient care.</div>
           <Outlet />
         </main>
       </div>

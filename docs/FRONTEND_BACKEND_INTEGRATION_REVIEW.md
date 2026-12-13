@@ -1,6 +1,6 @@
 # Frontend/backend integration review
 
-This branch restores the Figma frontend as a **demo-only** application. It does not claim a live or verified integration. Reviewed proposed backend code at Member 2 PR #2 commit `f32d5d0a3a67f8d5b2329468a56cc46e2d507c8f` and Member 1 PR #3 commit `a72587b62dbc3a13e6617201c0093cc191f76204`; both PRs were open when reviewed. Their contents can change. Neither backend is present in this branch's base `main`.
+This branch restores the Figma frontend as a **demo-only** application. It does not claim a live or verified integration. Reviewed proposed backend code at Member 2 PR #2 commit `f32d5d0a3a67f8d5b2329468a56cc46e2d507c8f` and Member 1 PR #3 commit `a72587b62dbc3a13e6617201c0093cc191f76204`; PR #3 has since merged; PR #2 remains open as of the latest review. Their contents can change. The branch base predates the EEG backend merge.
 
 ## Blocking issues to resolve together
 
@@ -14,3 +14,5 @@ This branch restores the Figma frontend as a **demo-only** application. It does 
 ## Required verification
 
 After both backend owners reconcile the services and contracts, implement typed adapters against the actual schemas and test login/logout/expiry, role and record isolation, upload validation and progress, preprocessing and prediction, report and QR retrieval, federated and audit endpoints, failures and unavailable states. Use non-sensitive synthetic fixtures and run integration/browser/accessibility/security tests against the combined deployment. Keep the research-only disclaimer and never present synthetic output as a patient recording. No model here is validated for clinical use.
+
+An optional synthetic-only development workflow now calls the merged EEG engine through the same-origin Vite proxy. It is disabled by default and is not an authenticated patient-data integration. See `frontend/README.md`.

@@ -1,3 +1,4 @@
+import EngineWorkflow from "../components/EngineWorkflow";
 import { useRef, useState, type DragEvent } from "react";
 import { CheckCircle2, FileUp, ShieldAlert, UploadCloud, X } from "lucide-react";
 import { eegService } from "../services/dataServices";
@@ -48,6 +49,7 @@ export default function EEGUpload() {
           Simulation only: no file is transferred or processed. Do not select real patient data.
         </p>
       </div>
+      {import.meta.env.VITE_ENABLE_SYNTHETIC_EEG_ENGINE === "true" && <EngineWorkflow />}
       <section className="panel p-5 sm:p-8">
         <div
           onDragOver={(e) => e.preventDefault()}
