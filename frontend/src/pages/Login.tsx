@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Activity, ArrowRight, LockKeyhole, ShieldCheck } from "lucide-react";
-import { Navigate, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
 import { apiErrorMessage, DEMO_MODE } from "../services/api";
 
@@ -120,9 +120,10 @@ export default function Login() {
               <ArrowRight size={16} />
             </button>
           </form>
+          <p className="mt-5 text-center text-xs text-black/60">Need real backend test data? <Link to="/live" className="font-semibold text-teal">Open backend workspace</Link></p>
           <div className="mt-8 flex items-center gap-3 text-[11px] leading-relaxed text-black/40">
             <ShieldCheck size={22} />
-            <span>Access is logged and limited to authorized research personnel.</span>
+            <span>Demo access is simulated and is not authenticated or audited.</span>
             <LockKeyhole size={18} />
           </div>
         </div>

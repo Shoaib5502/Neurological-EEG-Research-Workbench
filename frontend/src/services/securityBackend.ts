@@ -28,6 +28,7 @@ export const securityBackend = {
   patient: async (id: string) => (await client.get(`/patients/${encodeURIComponent(id)}`)).data,
   createPatient: async (full_name: string) => (await client.post<PatientRow>("/patients", { full_name })).data,
   vault: async (id: string) => (await client.get<{ brain_id: string; reports: { report_id: string; created_at: string; review_status: string }[] }>(`/vault/${encodeURIComponent(id)}`)).data,
+  qr: async (id: string) => (await client.get<Blob>(`/vault/${encodeURIComponent(id)}/qr.png`, { responseType: "blob" })).data,
   report: async (id: string) => (await client.get<Blob>(`/reports/${encodeURIComponent(id)}`, { responseType: "blob" })).data,
   status: async () => (await client.get("/federated/status")).data,
   rounds: async () => (await client.get("/federated/rounds")).data,

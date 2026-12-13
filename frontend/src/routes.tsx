@@ -18,6 +18,7 @@ import Settings from "./pages/Settings";
 
 export const router = createBrowserRouter([
   { path: "/login", Component: Login },
+  { path: "/live", Component: LiveWorkspace },
   {
     Component: ProtectedRoute,
     children: [
@@ -47,3 +48,7 @@ export const router = createBrowserRouter([
   },
   { path: "*", Component: NotFound },
 ]);
+
+function LiveWorkspace() {
+  return <div className="min-h-screen bg-paper"><header className="border-b border-black/10 bg-white px-6 py-5"><a href="/" className="font-semibold">NeuroWorkbench</a><span className="ml-4 text-xs text-black/50">Research API workspace</span></header><main className="mx-auto max-w-6xl p-6"><p className="mb-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900">Research prototype only. Do not use for diagnosis or patient care. Use test data until security and end-to-end review are complete.</p><BackendWorkspace /></main></div>;
+}
